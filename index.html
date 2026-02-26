@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خطة النشاط الطلابي - مدرسة الإمام مسلم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tajawal', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            direction: rtl;
+        }
+        
+        /* Login Screen */
+        .login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+        
+        .login-box h2 {
+            color: #1e3c72;
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+        
+        .login-box p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+        
+        .login-box input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-family: 'Tajawal', Arial, sans-serif;
+            font-size: 16px;
+            text-align: center;
+        }
+        
+        .login-box input:focus {
+            outline: none;
+            border-color: #1e3c72;
+        }
+        
+        .login-box button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Tajawal', Arial, sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        
+        .login-box button:hover {
+            opacity: 0.9;
+        }
+        
+        .login-error {
+            color: #e74c3c;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        
+        /* Main Content */
+        .main-content {
+            display: none;
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+        
+        .header h2 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .plan-info {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+        
+        .plan-info h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        
+        /* Week Buttons */
+        .weeks-container {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .weeks-container h3 {
+            text-align: center;
+            color: #1e3c72;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #1e3c72;
+        }
+        
+        .weeks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
+        }
+        
+        .week-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Tajawal', Arial, sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .week-btn:hover {
+            opacity: 0.9;
+        }
+        
+        .week-btn.active {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+        
+        /* Table */
+        .table-container {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            overflow-x: auto;
+        }
+        
+        .week-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #1e3c72;
+        }
+        
+        .week-header h2 {
+            color: #1e3c72;
+            font-size: 22px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px 5px;
+            text-align: center;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            font-weight: 700;
+        }
+        
+        th:first-child {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+        
+        td:first-child {
+            background: #f0f8ff;
+            font-weight: 600;
+        }
+        
+        .program-cell {
+            cursor: pointer;
+            background: #e3f2fd;
+        }
+        
+        .program-cell:hover {
+            background: #bbdefb;
+        }
+        
+        .editable-cell input {
+            width: 100%;
+            padding: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: 'Tajawal', Arial, sans-serif;
+            font-size: 12px;
+            text-align: center;
+        }
+        
+        .editable-cell input:focus {
+            outline: none;
+            border-color: #1e3c72;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow: hidden;
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+        }
+        
+        .modal-body {
+            padding: 20px;
+            overflow-y: auto;
+            max-height: 60vh;
+        }
+        
+        .upload-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'Tajawal', Arial, sans-serif;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        
+        .images-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .image-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .image-item img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+        
+        .image-item button {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #ddd;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .modal-footer button {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Tajawal', Arial, sans-serif;
+            font-size: 14px;
+        }
+        
+        .save-btn {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+        
+        .cancel-btn {
+            background: #e0e0e0;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-box">
+            <h2>تسجيل الدخول</h2>
+            <p>خطة النشاط الطلابي - مدرسة الإمام مسلم</p>
+            <input type="text" id="username" placeholder="اسم المستخدم">
+            <input type="password" id="password" placeholder="كلمة المرور">
+            <button onclick="doLogin()">دخول</button>
+            <div id="loginError" class="login-error"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="main-content">
+        <!-- Header -->
+        <div class="header">
+            <h1>الأنشطة والفعاليات والمناسبات المنفذة في مدرسة الإمام مسلم الابتدائية - بنين</h1>
+            <h2>في مدينة ثادق</h2>
+            <p>(فريق التميز، رائد النشاط، مدير المدرسة، وكيل المدرسة)</p>
+            <div class="plan-info">
+                <h3>خطة النشاط الطلابي للمرحلة الابتدائية - عليا</h3>
+                <p>الفصل الدراسي الثاني | 1447-1448 هـ - 2026 م</p>
+            </div>
+        </div>
+
+        <!-- Week Buttons -->
+        <div class="weeks-container">
+            <h3>الأسابيع الدراسية</h3>
+            <div class="weeks-grid" id="weekButtons"></div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-container" id="tableContainer">
+            <div class="week-header">
+                <h2>اختر الأسبوع لعرض الجدول</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">إضافة صور</h3>
+                <button onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="file" id="imageInput" multiple accept="image/*" style="display:none">
+                <button class="upload-btn" onclick="document.getElementById('imageInput').click()">+ اختيار الصور</button>
+                <p style="color:#666; font-size:12px;">يمكنك رفع حتى 50 صورة</p>
+                <div class="images-grid" id="imagesGrid"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="save-btn" onclick="saveImages()">حفظ</button>
+                <button class="cancel-btn" onclick="closeModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Week data
+        const weeksData = [
+            { week: 1, dates: "من 1447/7/29 إلى 1447/8/3", activities: [
+                { day: "الأحد", date: "1447/7/29", program: "الطابع الطلابي/1" },
+                { day: "الاثنين", date: "1447/7/30", program: "تصميم علمي/1" },
+                { day: "الثلاثاء", date: "1447/8/1", program: "الرياضات الجماعية/2" },
+                { day: "الأربعاء", date: "1447/8/2", program: "الطابع الطلابي/2" },
+                { day: "الخميس", date: "1447/8/3", program: "تصميم علمي/2" }
+            ]},
+            { week: 2, dates: "من 1447/8/6 إلى 1447/8/10", activities: [
+                { day: "الأحد", date: "1447/8/6", program: "الطابع الطلابي/4" },
+                { day: "الاثنين", date: "1447/8/7", program: "تصميم علمي/3" },
+                { day: "الثلاثاء", date: "1447/8/8", program: "الرياضات الجماعية/3" },
+                { day: "الأربعاء", date: "1447/8/9", program: "تصميم علمي/4" },
+                { day: "الخميس", date: "1447/8/10", program: "الطابع الطلابي/5" }
+            ]},
+            { week: 3, dates: "من 1447/8/13 إلى 1447/8/17", activities: [
+                { day: "الأحد", date: "1447/8/13", program: "الطابع الطلابي/7" },
+                { day: "الاثنين", date: "1447/8/14", program: "تصميم علمي/5" },
+                { day: "الثلاثاء", date: "1447/8/15", program: "الرياضات الجماعية/4" },
+                { day: "الأربعاء", date: "1447/8/16", program: "حدائق الفن/1" },
+                { day: "الخميس", date: "1447/8/17", program: "تحدي إنترنت الأشياء/1" }
+            ]},
+            { week: 4, dates: "من 1447/8/20 إلى 1447/8/24", activities: [
+                { day: "الأحد", date: "1447/8/20", program: "مهارات طموحة/1" },
+                { day: "الاثنين", date: "1447/8/21", program: "تحدي إنترنت الأشياء/2" },
+                { day: "الثلاثاء", date: "1447/8/22", program: "حدائق الفن/3" },
+                { day: "الأربعاء", date: "1447/8/23", program: "مهارات طموحة/2" },
+                { day: "الخميس", date: "1447/8/24", program: "تحدي إنترنت الأشياء/3" }
+            ]},
+            { week: 5, dates: "من 1447/8/27 إلى 1447/9/2", activities: [
+                { day: "الأحد", date: "1447/8/27", program: "حدائق الفن/5" },
+                { day: "الاثنين", date: "1447/8/28", program: "مهارات طموحة/3" },
+                { day: "الثلاثاء", date: "1447/8/29", program: "تحدي إنترنت الأشياء/4" },
+                { day: "الأربعاء", date: "1447/9/1", program: "حدائق الفن/6" },
+                { day: "الخميس", date: "1447/9/2", program: "الأزياء السعودية/1" }
+            ]},
+            { week: 6, dates: "من 1447/9/5 إلى 1447/9/9", activities: [
+                { day: "الأحد", date: "1447/9/5", program: "يوم التأسيس" },
+                { day: "الاثنين", date: "1447/9/6", program: "برنامج STEM/1" },
+                { day: "الثلاثاء", date: "1447/9/7", program: "الأزياء السعودية/2" },
+                { day: "الأربعاء", date: "1447/9/8", program: "الأزياء السعودية/3" },
+                { day: "الخميس", date: "1447/9/9", program: "برنامج STEM/2" }
+            ]},
+            { week: 7, dates: "من 1447/9/12 إلى 1447/9/16", activities: [
+                { day: "الأحد", date: "1447/9/12", program: "قيمنا حياة/3" },
+                { day: "الاثنين", date: "1447/9/13", program: "برنامج STEM/3" },
+                { day: "الثلاثاء", date: "1447/9/14", program: "الثقافة الإعلامية/1" },
+                { day: "الأربعاء", date: "1447/9/15", program: "قيمنا حياة/4" },
+                { day: "الخميس", date: "1447/9/16", program: "برنامج STEM/4" }
+            ]},
+            { week: 8, dates: "من 1447/10/10 إلى 1447/10/14", activities: [
+                { day: "الأحد", date: "1447/10/10", program: "قيمنا حياة/5" },
+                { day: "الاثنين", date: "1447/10/11", program: "برنامج STEM/5" },
+                { day: "الثلاثاء", date: "1447/10/12", program: "تصميم تراثي/1" },
+                { day: "الأربعاء", date: "1447/10/13", program: "تصميم تراثي/2" },
+                { day: "الخميس", date: "1447/10/14", program: "قيمنا حياة/6" }
+            ]},
+            { week: 9, dates: "من 1447/10/17 إلى 1447/10/21", activities: [
+                { day: "الأحد", date: "1447/10/17", program: "وطني في قلبي/1" },
+                { day: "الاثنين", date: "1447/10/18", program: "تصميم تراثي/3" },
+                { day: "الثلاثاء", date: "1447/10/19", program: "تصميم تراثي/4" },
+                { day: "الأربعاء", date: "1447/10/20", program: "قيمنا حياة/8" },
+                { day: "الخميس", date: "1447/10/21", program: "تصميم تراثي/5" }
+            ]},
+            { week: 10, dates: "من 1447/10/24 إلى 1447/10/28", activities: [
+                { day: "الأحد", date: "1447/10/24", program: "كنوز الصغار/1" },
+                { day: "الاثنين", date: "1447/10/25", program: "الفنون المسرحية/1" },
+                { day: "الثلاثاء", date: "1447/10/26", program: "الفنون المسرحية/2" },
+                { day: "الأربعاء", date: "1447/10/27", program: "قيمنا حياة/10" },
+                { day: "الخميس", date: "1447/10/28", program: "الفنون المسرحية/3" }
+            ]},
+            { week: 11, dates: "من 1447/11/2 إلى 1447/11/6", activities: [
+                { day: "الأحد", date: "1447/11/2", program: "خيمة التجارب المسائية/1" },
+                { day: "الاثنين", date: "1447/11/3", program: "قيمنا حياة/11" },
+                { day: "الثلاثاء", date: "1447/11/4", program: "الرياضات الإلكترونية/1" },
+                { day: "الأربعاء", date: "1447/11/5", program: "قيمنا حياة/12" },
+                { day: "الخميس", date: "1447/11/6", program: "الرياضات الإلكترونية/2" }
+            ]},
+            { week: 12, dates: "من 1447/11/9 إلى 1447/11/13", activities: [
+                { day: "الأحد", date: "1447/11/9", program: "خيمة التجارب المسائية/3" },
+                { day: "الاثنين", date: "1447/11/10", program: "الرياضات الذهنية/2" },
+                { day: "الثلاثاء", date: "1447/11/11", program: "الرياضات الذهنية/3" },
+                { day: "الأربعاء", date: "1447/11/12", program: "خيمة التجارب المسائية/4" },
+                { day: "الخميس", date: "1447/11/13", program: "الرياضات الذهنية/4" }
+            ]},
+            { week: 13, dates: "من 1447/11/16 إلى 1447/11/20", activities: [
+                { day: "الأحد", date: "1447/11/16", program: "خيمة التجارب المسائية/5" },
+                { day: "الاثنين", date: "1447/11/17", program: "الرياضات الذهنية/5" },
+                { day: "الثلاثاء", date: "1447/11/18", program: "رواد فضاء المستقبل/1" },
+                { day: "الأربعاء", date: "1447/11/19", program: "الأنشطة الوطنية/1" },
+                { day: "الخميس", date: "1447/11/20", program: "خيمة التجارب المسائية/7" }
+            ]},
+            { week: 14, dates: "من 1447/11/23 إلى 1447/11/27", activities: [
+                { day: "الأحد", date: "1447/11/23", program: "طبق شعبي/1" },
+                { day: "الاثنين", date: "1447/11/24", program: "الرياضات الذهنية/6" },
+                { day: "الثلاثاء", date: "1447/11/25", program: "رواد فضاء المستقبل/3" },
+                { day: "الأربعاء", date: "1447/11/26", program: "الأنشطة الوطنية/2" },
+                { day: "الخميس", date: "1447/11/27", program: "الأنشطة الوطنية/3" }
+            ]},
+            { week: 15, dates: "من 1447/11/30 إلى 1447/12/4", activities: [
+                { day: "الأحد", date: "1447/11/30", program: "طبق شعبي/3" },
+                { day: "الاثنين", date: "1447/12/1", program: "مهارات الأولمبياد/3" },
+                { day: "الثلاثاء", date: "1447/12/2", program: "رواد فضاء المستقبل/5" },
+                { day: "الأربعاء", date: "1447/12/3", program: "مهارات الأولمبياد/4" },
+                { day: "الخميس", date: "1447/12/4", program: "مدن المستقبل/1" }
+            ]},
+            { week: 16, dates: "من 1447/12/16 إلى 1447/12/18", activities: [
+                { day: "الأحد", date: "1447/12/16", program: "إجازة عيد الأضحى" },
+                { day: "الاثنين", date: "1447/12/17", program: "إجازة عيد الأضحى" },
+                { day: "الثلاثاء", date: "1447/12/18", program: "مدن المستقبل/2" }
+            ]},
+            { week: 17, dates: "من 1447/12/21 إلى 1447/12/25", activities: [
+                { day: "الأحد", date: "1447/12/21", program: "صغار واصطفاف/2" },
+                { day: "الاثنين", date: "1447/12/22", program: "حكايات مرئية/4" },
+                { day: "الثلاثاء", date: "1447/12/23", program: "مهارات الأولمبياد/6" },
+                { day: "الأربعاء", date: "1447/12/24", program: "مدن المستقبل/4" },
+                { day: "الخميس", date: "1447/12/25", program: "مهارات الأولمبياد/7" }
+            ]},
+            { week: 18, dates: "من 1447/12/28 إلى 1448/1/3", activities: [
+                { day: "الأحد", date: "1447/12/28", program: "مهارات الأولمبياد/8" },
+                { day: "الاثنين", date: "1447/12/29", program: "حكايات مرئية/6" },
+                { day: "الثلاثاء", date: "1448/1/1", program: "حفل ختام الأنشطة وتكريم الطلاب" },
+                { day: "الأربعاء", date: "1448/1/2", program: "حفل ختام الأنشطة وتكريم الطلاب" },
+                { day: "الخميس", date: "1448/1/3", program: "حفل ختام الأنشطة وتكريم الطلاب" }
+            ]}
+        ];
+
+        // Variables
+        let currentWeek = null;
+        let currentProgramIndex = null;
+        let uploadedImages = {};
+
+        // Login function
+        function doLogin() {
+            var username = document.getElementById('username').value;
+            var password = document.getElementById('password').value;
+            var errorDiv = document.getElementById('loginError');
+            
+            if (username === 'imam1447' && password === 'imam1447') {
+                document.getElementById('loginScreen').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+                createWeekButtons();
+            } else {
+                errorDiv.innerHTML = 'اسم المستخدم أو كلمة المرور غير صحيحة';
+            }
+        }
+
+        // Create week buttons
+        function createWeekButtons() {
+            var container = document.getElementById('weekButtons');
+            var html = '';
+            for (var i = 0; i < weeksData.length; i++) {
+                html += '<button class="week-btn" onclick="showWeek(' + weeksData[i].week + ')">الأسبوع ' + weeksData[i].week + '</button>';
+            }
+            container.innerHTML = html;
+        }
+
+        // Show week table
+        function showWeek(weekNum) {
+            currentWeek = weekNum;
+            var week = weeksData.find(function(w) { return w.week === weekNum; });
+            
+            // Update active button
+            var buttons = document.querySelectorAll('.week-btn');
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove('active');
+                if (buttons[i].innerHTML === 'الأسبوع ' + weekNum) {
+                    buttons[i].classList.add('active');
+                }
+            }
+            
+            // Build table
+            var html = '<div class="week-header"><h2>الأسبوع ' + week.week + ' - ' + week.dates + '</h2></div>';
+            html += '<table><thead><tr>';
+            html += '<th>اليوم / التاريخ</th>';
+            html += '<th>البرنامج</th>';
+            html += '<th>الحصة</th>';
+            html += '<th>المعلم</th>';
+            html += '<th>المواظبة والحياة</th>';
+            html += '<th>العلوم والتقنية</th>';
+            html += '<th>الثقافة والفنون</th>';
+            html += '<th>الرياضة والصحة</th>';
+            html += '<th>الكشافة</th>';
+            html += '<th>الأيام والمناسبات</th>';
+            html += '</tr></thead><tbody>';
+            
+            for (var i = 0; i < week.activities.length; i++) {
+                var act = week.activities[i];
+                html += '<tr>';
+                html += '<td><strong>' + act.day + '</strong><br><small>' + act.date + '</small></td>';
+                html += '<td class="program-cell" onclick="openImageModal(' + weekNum + ', ' + i + ', \'' + act.program + '\')">' + act.program + '</td>';
+                html += '<td class="editable-cell"><input type="text" placeholder="الحصة"></td>';
+                html += '<td class="editable-cell"><input type="text" placeholder="المعلم"></td>';
+                html += '<td class="editable-cell"><input type="text" placeholder="المواظبة"></td>';
+                html += '<td class="editable-cell"><input type="text" placeholder="العلوم"></td>';
+                html += '<td class="editable-cell"><input type="text" placeholder="الثقافة"></td>';
+                html += '<td class="editable-cell"><input type="text" placeholder="الرياضة"></td>';
+                html += '<td class="editable-cell"><input type="text" placeholder="الكشافة"></td>';
+                html += '<td class="editable-cell"><input type="text" placeholder="المناسبات"></td>';
+                html += '</tr>';
+            }
+            
+            html += '</tbody></table>';
+            document.getElementById('tableContainer').innerHTML = html;
+        }
+
+        // Open image modal
+        function openImageModal(week, index, program) {
+            currentWeek = week;
+            currentProgramIndex = index;
+            document.getElementById('modalTitle').innerHTML = 'إضافة صور: ' + program;
+            document.getElementById('imageModal').classList.add('active');
+            refreshImages();
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('imageModal').classList.remove('active');
+        }
+
+        // Refresh images
+        function refreshImages() {
+            var key = 'w' + currentWeek + '_p' + currentProgramIndex;
+            var images = uploadedImages[key] || [];
+            var html = '';
+            for (var i = 0; i < images.length; i++) {
+                html += '<div class="image-item"><img src="' + images[i] + '"><button onclick="deleteImage(' + i + ')">×</button></div>';
+            }
+            document.getElementById('imagesGrid').innerHTML = html;
+        }
+
+        // Delete image
+        function deleteImage(index) {
+            var key = 'w' + currentWeek + '_p' + currentProgramIndex;
+            if (uploadedImages[key]) {
+                uploadedImages[key].splice(index, 1);
+                refreshImages();
+            }
+        }
+
+        // Save images
+        function saveImages() {
+            closeModal();
+            var key = 'w' + currentWeek + '_p' + currentProgramIndex;
+            var count = uploadedImages[key] ? uploadedImages[key].length : 0;
+            alert('تم حفظ ' + count + ' صورة!');
+        }
+
+        // Handle image upload
+        document.getElementById('imageInput').addEventListener('change', function(e) {
+            var files = e.target.files;
+            var key = 'w' + currentWeek + '_p' + currentProgramIndex;
+            
+            if (!uploadedImages[key]) {
+                uploadedImages[key] = [];
+            }
+            
+            for (var i = 0; i < files.length; i++) {
+                var reader = new FileReader();
+                reader.onload = function(event) {
+                    uploadedImages[key].push(event.target.result);
+                    refreshImages();
+                };
+                reader.readAsDataURL(files[i]);
+            }
+        });
+
+        // Enter key on password
+        document.getElementById('password').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                doLogin();
+            }
+        });
+    </script>
+</body>
+</html>
